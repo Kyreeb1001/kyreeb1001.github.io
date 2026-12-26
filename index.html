@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyree Blanford | Electrical &amp; Computer Engineering</title>
+  <meta name="description" content="Kyree Blanford, Electrical and Computer Engineering student at Oregon State. Embedded systems, computer vision and hardware projects.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-content">
+      <a href="#hero" class="nav-logo"><span class="logo-bracket">[</span>KB<span class="logo-bracket">]</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Electrical & Computer Engineering</div>
+      <h1 class="hero-title">
+        <span class="typing-text" id="typingText"></span>
+        <span class="cursor">|</span>
+      </h1>
+      <p class="hero-subtitle">I taught a Raspberry Pi to catch my 3D printer's mistakes.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+      <div class="hero-status">
+        <span class="status-dot"></span>
+        Open to work in Seattle, remote, or metro Atlanta
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> about_me</h2>
+      <div class="about-lead">
+        <div>
+          <h3>Why embedded</h3>
+          <p>It's fun watching a line of code communicate through the channels on a board. Software is cool, but that's mostly on someone else's server that you can't see. With embedded, you can see the channel. You can map the GPIO.</p>
+        </div>
+        <div>
+          <h3>Why cars</h3>
+          <p>Cars have always been about freedom for me, and the ability to travel. Now they're basically mobile data centers, and I'd like to expand on that. But besides that, I truly value safety. I've seen many accidents and even been in one myself, and I'd like to help reduce those with what I can provide in Level 3 autonomous vehicles.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass">
+          <div class="about-icon">&#x1F464;</div>
+          <h3>Who I Am</h3>
+          <p>Electrical and Computer Engineering student at Oregon State University, online through Ecampus.</p>
+        </div>
+        <div class="about-card glass">
+          <div class="about-icon">&#x1F4CD;</div>
+          <h3>Location</h3>
+          <p>Metro Atlanta, GA <span class="arrow">&rarr;</span> Relocating to Seattle, WA</p>
+        </div>
+        <div class="about-card glass">
+          <div class="about-icon">&#x1F3AF;</div>
+          <h3>Target Role</h3>
+          <p>Embedded systems, ideally in automotive</p>
+        </div>
+        <div class="about-card glass">
+          <div class="about-icon">&#x1F310;</div>
+          <h3>Build Log</h3>
+          <p>I document my builds live on Twitch: <a href="https://www.twitch.tv/kaigpio" target="_blank" rel="noopener noreferrer" class="contact-link">twitch.tv/kaigpio</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> projects</h2>
+
+      <article class="project-feature glass">
+        <div class="project-top">
+        <img src="images/print-failure-detector.jpg" width="640" height="360" alt="Printer camera view with a blue box labeled spaghetti drawn around a tangle of loose filament">
+        <div class="project-body">
+          <h3>Print Failure Detector</h3>
+          <p>My 3D printer has a camera, so I made it useful. A Raspberry Pi 5 watches every print, and if it sees spaghetti, it pauses the printer and sends me a snapshot. All the detecting happens on my own network, no cloud.</p>
+          <ul class="project-facts">
+            <li>I trained the model three times. Labeling my own failed prints took it from catching 40% of the spaghetti on my printer to 80%.</li>
+            <li>It needs 3 hits in the last 6 checks before it does anything, so one weird frame can't kill a good print.</li>
+            <li>It caught a real failure while I was 20 miles away. Nothing got wrecked.</li>
+          </ul>
+          <div class="course-tags">
+            <span class="tag">Raspberry Pi 5</span>
+            <span class="tag">Python</span>
+            <span class="tag">YOLO11n</span>
+            <span class="tag">Computer Vision</span>
+          </div>
+          <a href="https://github.com/Kyreeb1001/print-failure-detector" target="_blank" rel="noopener noreferrer" class="project-link">See the code &rarr;</a>
+        </div>
+        </div>
+        <div class="replay" id="replay">
+          <div class="replay-head">
+            <h4>The first real catch, December 18</h4>
+            <button type="button" id="replayBtn">Replay it</button>
+          </div>
+          <ol class="replay-steps">
+            <li data-at="0"><time>12:04:20</time><strong>First hit</strong><span>The model is 49% sure that's spaghetti.</span></li>
+            <li data-at="15"><time>12:04:35</time><strong>Third hit</strong><span>3 of the last 6 checks, so it's not a fluke.</span></li>
+            <li data-at="21"><time>12:04:41</time><strong>Print paused</strong><span>21 seconds, and I never touched it.</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card glass">
+          <h3>Denoising with the DFT</h3>
+          <p>I wrote the DFT and inverse DFT by hand, no built-in fft, then used them to pull a clean 50 Hz and 120 Hz signal out of noise. It only needed 4 of the 480 frequency bins.</p>
+          <div class="course-tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Signal Processing</span>
+          </div>
+        </article>
+        <article class="project-card glass">
+          <h3>Stream Light Automation</h3>
+          <p>Python scripts that run my studio lights over the local network. They change with the scene, answer voice commands, and react to what happens on stream. Flashing is capped at 3 times a second so it's safe for photosensitive viewers.</p>
+          <div class="course-tags">
+            <span class="tag">Python</span>
+            <span class="tag">OBS</span>
+            <span class="tag">Networking</span>
+          </div>
+          <a href="https://www.twitch.tv/kaigpio" target="_blank" rel="noopener noreferrer" class="project-link">Watch the build log &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> education</h2>
+      <div class="edu-card glass">
+        <div class="edu-header">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="edu-info">
+            <h3>Oregon State University</h3>
+            <p class="edu-location">Corvallis, OR (Ecampus)</p>
+          </div>
+          <div class="edu-year">Expected 2028 or 2029</div>
+        </div>
+        <div class="edu-body">
+          <p class="edu-degree">B.S. Electrical & Computer Engineering</p>
+          <div class="edu-courses">
+            <h4>Classes I've taken</h4>
+            <div class="course-tags">
+              <span class="tag">Discrete-Time Signal Processing</span>
+              <span class="tag">Computer Architecture</span>
+              <span class="tag">Technical Writing</span>
+            </div>
+            <h4 class="next">Coming up</h4>
+            <div class="course-tags">
+              <span class="tag">Circuit Analysis</span>
+              <span class="tag">Digital Logic</span>
+              <span class="tag">Signals &amp; Systems</span>
+              <span class="tag">Data Structures</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category glass">
+          <h3><span class="skill-icon">&#x1F527;</span> Hardware</h3>
+          <div class="skill-tags">
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">NVIDIA Jetson Orin Nano</span>
+          </div>
+        </div>
+        <div class="skill-category glass">
+          <h3><span class="skill-icon">&#x1F4BB;</span> Software</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">C</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">C++</span>
+            <span class="tag">Shell Scripting</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+        <div class="skill-category glass">
+          <h3><span class="skill-icon">&#x1F5A5;</span> Environment</h3>
+          <div class="skill-tags">
+            <span class="tag">macOS (M3)</span>
+            <span class="tag">Linux (Ubuntu/Debian)</span>
+            <span class="tag">Windows</span>
+          </div>
+        </div>
+        <div class="skill-category glass">
+          <h3><span class="skill-icon">&#x1F6E0;</span> Tools &amp; Testing</h3>
+          <div class="skill-tags">
+            <span class="tag">CAD (learning)</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">SSH</span>
+            <span class="tag">Replay Testing</span>
+            <span class="tag">Failure Testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> experience</h2>
+      <div class="timeline">
+        <div class="timeline-item glass">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Unarmed Officer</h3>
+              <span class="timeline-company">Security Engineers Inc</span>
+              <span class="timeline-date">2022 &ndash; Present</span>
+            </div>
+            <ul class="timeline-duties">
+              <li>I watch the site and log every truck in and out on 12-hour shifts.</li>
+              <li>I do it while taking ECE classes at Oregon State.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item glass">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Service Desk Support Analyst</h3>
+              <span class="timeline-company">Frontlined Managed</span>
+              <span class="timeline-location">Atlanta, GA</span>
+              <span class="timeline-date">Nov 2020 &ndash; Nov 2022</span>
+            </div>
+            <ul class="timeline-duties">
+              <li>Fixed hardware, software and connection problems for a bunch of different clients.</li>
+              <li>Kept the tickets and notes to go with it.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item glass">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Leadership & Operations</h3>
+              <span class="timeline-company">Amazon</span>
+              <span class="timeline-location">Middletown, DE</span>
+              <span class="timeline-date">2013 &ndash; 2018</span>
+            </div>
+            <ul class="timeline-duties">
+              <li>Led a team of 15+ in a tough warehouse, and gave the place a little bit of pizzazz.</li>
+              <li>I made people better by challenging them and showing them how to work hard. I mentored them, listened to their struggles and gave them a safe space to be themselves.</li>
+              <li>I was the manager, but I was more like a trusted co-worker and friend.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards Section -->
+  <section id="awards" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> awards</h2>
+      <div class="award-card glass">
+        <div class="award-icon">&#x1F3C6;</div>
+        <div class="award-info">
+          <h3>Benjamin A. Gilman International Scholarship</h3>
+          <p class="award-date">Selected December 2025 (declined)</p>
+          <p>Selected for a competitive national scholarship from the U.S. Department of State for studying abroad. I ended up declining it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="section-container">
+      <h2 class="section-title">> contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card glass">
+          <div class="contact-icon">&#x1F4E7;</div>
+          <h3>Email</h3>
+          <a href="mailto:kyreeblanford1@proton.me" class="contact-link">kyreeblanford1@proton.me</a>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon">&#x1F4CD;</div>
+          <h3>Location</h3>
+          <p>Metro Atlanta, GA &rarr; Seattle, WA</p>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon">&#x1F4BC;</div>
+          <h3>LinkedIn</h3>
+          <a href="https://www.linkedin.com/in/kyree-blanford-82a300355" target="_blank" rel="noopener noreferrer" class="contact-link">kyree-blanford</a>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon">&#x1F310;</div>
+          <h3>GitHub</h3>
+          <a href="https://github.com/Kyreeb1001" target="_blank" rel="noopener noreferrer" class="contact-link">github.com/Kyreeb1001</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p><span class="logo-bracket">[</span>KB<span class="logo-bracket">]</span></p>
+      <p class="footer-sub">© 2026 Kyree Blanford</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
